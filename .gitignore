@@ -1,0 +1,13 @@
+node_modules/
+dist/
+coverage/
+.env
+.env.local
+state/
+reports/*.md
+!reports/.gitkeep
+runs/*.corrupt-*
+.DS_Store
+*.log
+!runs/*.log
+!runs/*.jsonl

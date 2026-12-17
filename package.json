@@ -1,0 +1,46 @@
+{
+  "name": "nightwatch-agents",
+  "version": "1.0.0",
+  "description": "Autonomous overnight developer & SonarQube janitor agent crew powered by Omega, Tirion, and SonarQube.",
+  "type": "module",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "dev": "tsx src/index.ts",
+    "shift": "tsx src/index.ts shift",
+    "shift:demo": "tsx src/index.ts shift --target ./target-sample --cycles 2 --interval-sec 2",
+    "shift:6h": "tsx src/index.ts shift --target ./target-sample --duration-hours 6 --interval-sec 120",
+    "report": "tsx src/index.ts report",
+    "status": "tsx src/index.ts status",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "typecheck": "tsc --noEmit",
+    "sonar:scan": "tsx src/scripts/run-sonar.ts"
+  },
+  "keywords": [
+    "ai-agents",
+    "omega",
+    "tirion",
+    "sonarqube",
+    "nightshift",
+    "wemakedevs"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "dependencies": {
+    "@future-agi/omega": "^1.4.2",
+    "@future-agi/omega-core": "^1.4.2",
+    "dotenv": "^16.4.7",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@sonar/scan": "^5.1.0",
+    "@types/node": "^22.10.0",
+    "@vitest/coverage-v8": "^3.0.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.3",
+    "vitest": "^3.0.0"
+  }
+}
