@@ -3,7 +3,7 @@ dist/
 coverage/
 .env
 .env.local
-state/
+/state/
 reports/*.md
 !reports/.gitkeep
 runs/*.corrupt-*

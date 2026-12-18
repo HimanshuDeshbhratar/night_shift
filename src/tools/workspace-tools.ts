@@ -20,7 +20,12 @@ export async function runCommand(
   timeoutMs = 120_000,
 ): Promise<CommandResult> {
   try {
-    const { stdout, stderr } = await execFileAsync(cmd, [...args], {
+    // Windows batch shims require a shell. Run the bundled npm CLI with Node
+    // instead, so each argument stays separate and other commands are unchanged.
+    const cli = process.platform === "win32" && (cmd === "npm.cmd" || cmd === "npx.cmd")
+      ? path.join(path.dirname(process.execPath), "node_modules", "npm", "bin", `${cmd.slice(0, -4)}-cli.js`)
+      : undefined;
+    const { stdout, stderr } = await execFileAsync(cli ? process.execPath : cmd, cli ? [cli, ...args] : [...args], {
       cwd,
       timeout: timeoutMs,
       maxBuffer: 4 * 1024 * 1024,
